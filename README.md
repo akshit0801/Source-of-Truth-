@@ -1,22 +1,43 @@
 # SKAI Space · Shared Source of Truth
 
-The SKAI Space master deck, shared between ConveGenius and Chrysalis: the pitch, financial model, operating model, curriculum design and market positioning.
+The SKAI Space master deck, shared between ConveGenius and Chrysalis: the pitch, curriculum design, operating model, financial model and market positioning.
 
-## Open it
+It is a static site: plain HTML, images and scripts, with no build step and nothing to install.
 
-Open `index.html` in a browser. Use **Back** / **Next** (or the arrow keys) to move between slides, and **Present** for full screen. The section tabs at the top jump to each section.
+## Open it on your computer
 
-To host it, enable GitHub Pages on this repository (Settings → Pages → deploy from the `main` branch, root folder).
+1. Unzip the folder first. Opening `index.html` from inside the zip breaks the images and frames.
+2. Double-click `index.html`.
+3. Use **Back** / **Next** or the arrow keys to move between slides. **Present** goes full screen, and the section tabs at the top jump to each section.
+
+## Deploy it
+
+Upload the whole folder, keeping every file at the top level next to `index.html`.
+
+- **Vercel (current host):** replace the files in the GitHub repo that Vercel deploys from with the files in this folder, then commit. Vercel redeploys on its own. Or run `npx vercel --prod` from inside this folder.
+- **GitHub Pages:** push the files to the repo, then go to Settings → Pages and deploy from the `main` branch, root folder.
+- **Netlify:** drag the folder onto app.netlify.com/drop.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | The deck (cover plus 24 slides) |
-| `mission-map.html` | Interactive Mission Map, embedded on the Mission Map slide |
+| `index.html` | The deck: a cover plus 25 slides |
+| `mission-map.html` | Interactive Mission Map (400 missions, Grades 1–10), embedded on the Mission Map slide and in its full-screen view |
+| `room3d.html` | Interactive 3D model of the room, embedded on The room slide |
+| `room3d-room.js`, `room3d-walls.js`, `room3d-skill.js`, `room3d-tvkit.js`, `room3d-site.js` | The 3D model parts that `room3d.html` loads (about 18 MB together) |
 | `logo.png` | SKAI Space logo |
 | `art.jpg` | Background artwork from the SKAI Space design system |
 | `swiftee.png` | Swiftee, the AI companion |
-| `room3d.html`, `room3d-*.js` | Interactive 3D model of the room, embedded on the room slide |
 | `passport.jpg` | Skills Passport cover |
-| `thumb-*.jpg` | Mission thumbnails for the Play it yourself slide |
+| `thumb-*.jpg` | Mission thumbnails for the Experience it slide |
+
+Fonts load from Google Fonts. The "Play" buttons on the Experience it slide open the live missions in a new tab, so both need internet.
+
+## What changed in this version (Dec 2026)
+
+- **MOU to launch (slide 12):** rebuilt from the SKAI Lab Launch Tracker. The lab is ready to launch on Day 30 and the first student walks in on Day 35. Each week button lists the tracker's 33 steps, with an owner and a day window for each. The full lab check moved to Days 29–30 so that the lab is ready on Day 30.
+- **30 / 35-day timeline everywhere:** the slide 3 stat, governance, the PO delivery line, the billing Q1 row and the FAQs now match.
+- **Financial model:** reframed around no capital from the school. Changes cover the Part 1 divider and its stats, the finance slide titles, the PO checks and the pricing FAQ.
+- **Competitor teardown:** new Grades column showing each provider's advertised grade range (Nov 2026). Hover a bar for detail.
+- **National curricula (new slide 7):** maps the SKAI curriculum, grade by grade, to NEP 2020, NCF-SE 2023, the CBSE CT & AI curriculum, NCERT Kaushal Bodh and the CBSE Composite Skill Lab.

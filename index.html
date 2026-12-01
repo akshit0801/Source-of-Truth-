@@ -274,7 +274,7 @@ tr:last-child td{border-bottom:0}
 .tip b{font-family:var(--fd);color:var(--navy)}
 table.td th{font-size:9.5px;letter-spacing:.06em;padding:5px 6px;text-align:center;vertical-align:bottom;line-height:1.2}
 table.td th:first-child{text-align:left}
-table.td td{padding:4px 6px;text-align:center;font-size:12px}
+table.td td{padding:3px 6px;text-align:center;font-size:12px}
 table.td td:first-child{text-align:left;font-weight:600;color:var(--navy);white-space:nowrap}
 table.td tr.us td{background:var(--orangeS)}
 table.td tr.us td:first-child{color:#B9480F}
@@ -451,6 +451,11 @@ table.bom tr.bg td{background:var(--tint);font-family:var(--fd);font-weight:700;
 .lag b{display:block;font-family:var(--fd);font-size:12.5px;color:#7A3A12}
 .lag span{font-size:11px;color:var(--mu)}
 table.td td.rk{font-family:var(--fd);font-weight:800;color:var(--navy)}
+table.td td.gcell{text-align:left;white-space:nowrap}
+.gbar{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
+.gbar svg{width:66px;height:10px;flex:none}
+table.td tr.us .gbar{color:#B9480F}
+table.td th .gax{display:block;font-weight:600;letter-spacing:.02em;color:var(--dim);font-size:9px;text-transform:none}
 table.td .sc{font-weight:700;color:var(--navy)}
 .reflow .tri,.reflow .gov{display:flex;flex-direction:column;gap:10px}
 .reflow .tri-lines,.reflow .elab{display:none}
@@ -581,6 +586,13 @@ table.bom tr.off td:first-child,table.bom tr.off td:last-child{color:var(--dim);
 .dv-t{font-family:var(--fd);font-weight:700;font-size:15.5px;color:var(--navy);line-height:1.3}
 .dv-tag{font-size:10.5px;font-weight:700;color:#B42318;background:#FDE8E7;border-radius:99px;padding:2px 9px;white-space:nowrap}
 .dv-go{color:var(--orange);font-weight:700}
+.dv-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px;max-width:600px}
+.dv-stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:2px}
+.dv-stat b{font-family:var(--fd);font-weight:800;font-size:26px;line-height:1.05;color:var(--brand);font-variant-numeric:tabular-nums}
+.dv-stat.o{border-color:#F7C3A6;background:linear-gradient(135deg,#FFF4EC,#fff 75%)}
+.dv-stat.o b{color:var(--orange)}
+.dv-stat span{font-size:12px;color:var(--mu);line-height:1.35}
+.reflow .dv-stats{grid-template-columns:1fr}
 .reflow .dv{grid-template-columns:1fr;gap:20px;padding:0}
 .reflow .dv-num{font-size:64px}
 .reflow .ttl.dv-ttl{font-size:34px}
@@ -681,22 +693,27 @@ table.bom tr.off td:first-child,table.bom tr.off td:last-child{color:var(--dim);
 
 /* v12: MOU-to-launch Gantt */
 .gt{overflow:hidden}
-.gt-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:2px 0}
+.gt-row{display:grid;grid-template-columns:128px 1fr;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:5px 0}
 .gt-row:last-child{border-bottom:0}
 .gt-lab{border-left:4px solid var(--c);padding-left:8px}
 .gt-lab b{font-family:var(--fd);font-size:14px;color:var(--c)}
-.gt-track{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-flow:row dense;gap:3px 5px;
-  background:linear-gradient(90deg,transparent calc(85.714% - 1px),rgba(244,110,54,.07) calc(85.714% - 1px)),repeating-linear-gradient(90deg,transparent 0 calc(14.2857% - 1px),var(--line) calc(14.2857% - 1px) 14.2857%)}
-.gt-track::after{content:"";position:absolute;top:-3px;bottom:-3px;left:calc(85.714% - 2px);border-left:2px dashed var(--orange);pointer-events:none}
-.gt-head{border-bottom:1.5px solid var(--line);padding:14px 0 4px}
-.gt-head .gt-track{background:none}
-.gt-head .gt-track::after{top:-16px;bottom:-6px}
+.gt{position:relative}
+.gt-track{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,.7fr) minmax(0,.8fr) minmax(0,1.3fr);grid-auto-flow:row dense;gap:3px 5px}
+.gt-grid{position:absolute;left:152px;right:14px;top:10px;bottom:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,.7fr) minmax(0,.8fr) minmax(0,1.3fr);column-gap:5px;pointer-events:none;z-index:0}
+.gt-grid i{border-left:1px solid var(--line)}
+.gt-grid i:first-child{border-left:0}
+.gt-grid i.m30,.gt-grid i.m35{border-left:2px dashed var(--orange);margin-left:-3px}
+.gt-grid i.m35{background:rgba(244,110,54,.07)}
+.gt-head{border-bottom:1.5px solid var(--line);padding:17px 0 4px}
 .gt-wk{border:0;background:none;text-align:left;cursor:pointer;padding:2px 6px;border-radius:7px;font:inherit;display:flex;flex-direction:column}
 .gt-wk:hover{background:var(--tint)}
 .gt-wk b{font-family:var(--fd);font-size:12.5px;color:var(--navy)}.gt-wk span{font-size:10.5px;color:var(--dim)}
 .gt-wk.w6 b{color:var(--orange)}
-.gt-ms{position:absolute;top:-15px;font-size:10px;font-weight:700;color:var(--orange);white-space:nowrap}
-.gt-ms.m0{left:4px}.gt-ms.m42{left:calc(85.714% + 6px)}
+.gt-ms{position:absolute;top:-17px;font-size:10.5px;font-weight:700;color:var(--orange);white-space:nowrap;background:var(--card);padding:0 4px;border-radius:4px}
+.gt-ms.m0{left:2px}
+.gt-ms.m30{left:calc((100% - 30px) * .69118 + 25px - 4px);transform:translateX(-100%)}
+.gt-ms.m35{left:calc((100% - 30px) * .80882 + 30px + 2px)}
+.gt-ms.big{font-size:11px;background:var(--orange);color:#fff;padding:1px 7px;border-radius:99px}
 .gb{font-size:12px;line-height:1.25;color:var(--ink);background:color-mix(in srgb,var(--c) 12%,#fff);border-left:3px solid var(--c);border-radius:0 6px 6px 0;padding:5px 8px}
 .gt-row.drv .gb{background:color-mix(in srgb,var(--c) 16%,#fff);font-weight:500}
 .gt-div{padding:4px 0 2px;border-bottom:1px solid var(--line)}
@@ -739,6 +756,7 @@ table.rn td:nth-child(3) .ld{background:var(--orange)}
 .need{font-size:12.5px;color:var(--navy);background:var(--orangeS);border-radius:8px;padding:6px 10px;margin-top:auto}
 .reflow .gt-row{grid-template-columns:1fr}
 .reflow .gt-track{grid-template-columns:repeat(7,minmax(110px,1fr));overflow-x:auto}
+.reflow .gt-grid,.reflow .gt-ms{display:none}
 .reflow .rn-who,.reflow .yr{grid-template-columns:1fr}
 .reflow .esc{flex-direction:column;align-items:stretch}.reflow .esc i{display:none}
 
@@ -806,6 +824,37 @@ button.zi:hover,.zi.on{background:var(--blueS)}
 .reflow .pop{position:static;transform:none;width:auto;margin-top:10px;flex-direction:column}
 .reflow .pop::after{display:none}
 .reflow .room3d{height:60vh}
+
+/* v14: curriculum mapping */
+.cmap{padding:4px 16px 6px;gap:0;justify-content:space-between}
+.cm-r{display:grid;grid-template-columns:210px 290px minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.cm-r:last-child{border-bottom:0}
+.cm-h{padding:6px 0 6px;border-bottom:1.5px solid var(--line)}
+.cm-h>span{font-family:var(--fd);font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.cm-ticks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin-right:30px}
+.cm-ticks i{font-style:normal;font-family:var(--fd);font-weight:700;font-size:11.5px;color:var(--mu);text-align:center}
+.cm-n{display:flex;flex-direction:column;gap:1px;border-left:4px solid var(--c);padding-left:10px}
+.cm-n .t{font-family:var(--fd);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.cm-n b{font-family:var(--fd);font-size:15.5px;color:var(--navy);line-height:1.2}
+.cm-n .by{font-size:11.5px;color:var(--mu);line-height:1.3}
+.cm-g{display:flex;align-items:center;gap:6px}
+.cm-s{flex:1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.cm-s i{height:20px;border-radius:4px;background:#E9EDF6}
+.cm-s i.on{background:var(--c)}
+.cm-s i.dz{background:repeating-linear-gradient(135deg,var(--c) 0 3px,#FFD9C6 3px 6px)}
+.cm-more{width:24px;font-family:var(--fd);font-size:11px;font-weight:800;color:var(--c);white-space:nowrap}
+.cm-a{font-size:12.5px;color:var(--mu);line-height:1.4}
+.cm-m{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink);line-height:1.4}
+.cm-m::before{content:"✓";flex:none;width:19px;height:19px;border-radius:50%;background:var(--blueS);color:var(--deep);font-weight:800;font-size:11px;display:grid;place-items:center;margin-top:1px}
+.cm-r.us{background:linear-gradient(90deg,#FFF1E8,rgba(255,241,232,0) 80%);border-radius:10px;margin:2px -10px 0;padding-left:10px;padding-right:10px;border-bottom-color:transparent}
+.cm-r.us .cm-m{color:var(--navy);font-weight:500}
+.cm-r.us .cm-m::before{background:var(--orange);color:#fff}
+.cm-r[data-tip]{cursor:default;transition:background .15s}
+.cm-r[data-tip]:not(.us):hover{background:var(--tint)}
+.cm-key{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#E2E9FB}
+.cm-key i{width:14px;height:10px;border-radius:2px;display:block;background:repeating-linear-gradient(135deg,#F46E36 0 3px,#FFD9C6 3px 6px)}
+.reflow .cm-r{grid-template-columns:1fr;gap:6px;margin:0}
+.reflow .cm-h{display:none}
 
 /* ── reflow (narrow screens) ── */
 .reflow .viewport{display:block;overflow:auto;padding-block:10px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
@@ -926,7 +975,7 @@ button.zi:hover,.zi.on{background:var(--blueS)}
     <div class="grid g3" style="gap:10px">
       <div class="statrow hl40"><span class="k">40</span><span class="p"><b style="color:var(--navy)">missions per child, every year</b></span></div>
       <div class="statrow" style="background:var(--card);border:1px solid var(--line)"><span class="k c">0</span><span class="p"><b style="color:var(--navy)">domain experts needed</b></span></div>
-      <div class="statrow" style="background:var(--card);border:1px solid var(--line)"><span class="k o">42</span><span class="p"><b style="color:var(--navy)">days from MOU to a live lab</b></span></div>
+      <div class="statrow" style="background:var(--card);border:1px solid var(--line)"><span class="k o">30</span><span class="p"><b style="color:var(--navy)">days to a launch-ready lab</b><br><span class="xs">first student walks in on Day 35</span></span></div>
     </div>
     <div class="hub">
       <div class="hub-col"><div class="hub-h">In every SKAI lab</div>
@@ -1008,6 +1057,17 @@ button.zi:hover,.zi.on{background:var(--blueS)}
   <div class="foot"><span class="src"></span><span class="pg"></span></div>
 </section>
 
+<section class="slide" data-sec="Curriculum design" data-code="S19b" data-title="National curricula">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">Curriculum design · National curricula and guidelines</div>
+  <h2 class="ttl">The SKAI curriculum maps to the national curricula and guidelines every school now has to meet</h2></div>
+  <div class="body" style="grid-template-rows:1fr auto">
+    <div class="card cmap" id="cmap"></div>
+    <div class="banner"><b>For a school:</b><span>one curriculum, one lab and one period a week, mapped to every framework on this page.</span><span class="spacer"></span><span class="cm-key"><i></i>grades in design</span><span class="chip w">Hover a row for detail</span></div>
+  </div>
+  <div class="foot"><span class="src">Sources: NEP 2020 · NCF-SE 2023 · CBSE CT &amp; AI curriculum, Classes 3–8 (2026–27) · NCERT Kaushal Bodh, Classes 6–8 · CBSE Circular Skill-75/2024 · class-by-class coverage in the SKAI × CBSE CT &amp; AI and Kaushal Bodh mapping</span><span class="pg"></span></div>
+</section>
+
 <section class="slide" data-sec="Curriculum design" data-code="S20" data-title="Learning cycle">
   <img class="logo" src="logo.png" alt="SKAI Space">
   <div class="head"><div class="eb">Curriculum design · How a mission works</div>
@@ -1084,13 +1144,13 @@ button.zi:hover,.zi.on{background:var(--blueS)}
 <section class="slide" data-sec="Operating model" data-code="S12" data-title="MOU to launch">
   <img class="logo" src="logo.png" alt="SKAI Space">
   <div class="head"><div class="eb">Operating model · MOU to launch</div>
-  <h2 class="ttl">SKAI Space handholds the school from Day 0, and throughout the child's, teacher's and school's journey</h2>
+  <h2 class="ttl">SKAI Space handholds the school from Day 0: the lab is ready to launch in 30 days, and the first student walks in on Day 35</h2>
   <div class="gt-legend"><span class="gl-t">Who drives each activity</span><span class="gl cg"><i></i>ConveGenius · CG Account Manager</span><span class="gl ch"><i></i>Chrysalis · Chrysalis POC</span><span class="gl sh"><i></i>Common · both teams with the school</span><span class="xs mu">Click a week for every step</span></div></div>
   <div class="body" style="grid-template-rows:1fr auto">
-    <div class="card gt" style="padding:10px 14px;gap:0"><div class="gt-row gt-head"><div class="gt-lab"></div><div class="gt-track"><button type="button" class="gt-wk" data-ph="0"><b>Week 1</b><span>Day 0–7</span></button><button type="button" class="gt-wk" data-ph="1"><b>Week 2</b><span>Day 8–14</span></button><button type="button" class="gt-wk" data-ph="2"><b>Week 3</b><span>Day 15–21</span></button><button type="button" class="gt-wk" data-ph="3"><b>Week 4</b><span>Day 22–28</span></button><button type="button" class="gt-wk" data-ph="4"><b>Week 5</b><span>Day 29–35</span></button><button type="button" class="gt-wk" data-ph="5"><b>Week 6</b><span>Day 36–42</span></button><button type="button" class="gt-wk w6" data-ph="6"><b>Launch week</b><span>First week in school</span></button><span class="gt-ms m0">◆ Day 0 · MOU signed</span><span class="gt-ms m42">◆ Day 42 · Launch</span></div></div><div class="gt-row"><div class="gt-lab"><b>Students</b></div><div class="gt-track"><div class="gb cg" style="grid-column:3 / 4">Details sent in the school's registry</div><div class="gb cg" style="grid-column:5 / 6">Logins created</div><div class="gb sh" style="grid-column:6 / 7">Launch day: first batch in the lab</div><div class="gb sh" style="grid-column:7 / 8">Every student completes a mission</div></div></div><div class="gt-row"><div class="gt-lab"><b>School</b></div><div class="gt-track"><div class="gb ch" style="grid-column:1 / 2">Signs MOU, names a lab POC, checks Wi‑Fi</div><div class="gb ch" style="grid-column:2 / 3">Hands over the room</div><div class="gb cg" style="grid-column:3 / 4">Shares the student registry</div><div class="gb ch" style="grid-column:5 / 6">Confirms devices and kits received</div><div class="gb sh" style="grid-column:6 / 7">Agrees timetable; mini launch</div><div class="gb cg" style="grid-column:7 / 8">Runs the timetable; tickets go to the CG AM</div></div></div><div class="gt-row"><div class="gt-lab"><b>Teachers</b></div><div class="gt-track"><div class="gb ch" style="grid-column:1 / 2">Training dates fixed</div><div class="gb cg" style="grid-column:2 / 3">Orientation on the SKAI platform and missions</div><div class="gb cg" style="grid-column:4 / 5">Full-day workshop in school</div><div class="gb cg" style="grid-column:7 / 8">Refresher; each runs 2 full classes</div></div></div><div class="gt-row"><div class="gt-lab"><b>Parents</b></div><div class="gt-track"><div class="gb ch" style="grid-column:6 / 7">School shares launch collaterals</div><div class="gb sh" style="grid-column:7 / 8">Onboarded with the Skills Passport</div></div></div><div class="gt-row"><div class="gt-lab"><b>Lab ops</b></div><div class="gt-track"><div class="gb cg" style="grid-column:2 / 4">Branding, walls and furniture</div><div class="gb cg" style="grid-column:4 / 5">Fabrication done; tablets loaded with the Mission platform and Swiftee</div><div class="gb sh" style="grid-column:5 / 6">Devices and kits shipped and set up</div><div class="gb sh" style="grid-column:6 / 7">Lab tested end to end</div><div class="gb cg" style="grid-column:7 / 8">Inventory checks; data flowing</div></div></div><div class="gt-div"><span>With the school every week</span></div><div class="gt-row drv"><div class="gt-lab"><b>CG Account Manager</b></div><div class="gt-track"><div class="gb cg" style="grid-column:1 / 2">Weekly vendor syncs start</div><div class="gb cg" style="grid-column:2 / 3">Runs the teacher orientation</div><div class="gb cg" style="grid-column:3 / 4">Weekly vendor syncs</div><div class="gb cg" style="grid-column:4 / 5">Runs the full-day workshop</div><div class="gb cg" style="grid-column:5 / 6">Tracks shipping and set-up</div><div class="gb cg" style="grid-column:6 / 7">Launch readiness check</div><div class="gb cg" style="grid-column:7 / 8">On site daily; tickets on the ERP</div></div></div><div class="gt-row drv"><div class="gt-lab"><b>Chrysalis POC</b></div><div class="gt-track"><div class="gb ch" style="grid-column:1 / 2">Pitch, recce and MOU</div><div class="gb ch" style="grid-column:2 / 5">Paperwork with the school: PO and documents</div><div class="gb ch" style="grid-column:7 / 8">Owns relationship, MOU and payment issues</div></div></div></div>
-    <div class="banner"><b>By the end of launch week:</b><span>every student has completed a mission, every teacher has run two classes, and login, mission and Swiftee data is flowing.</span></div>
+    <div class="card gt" style="padding:10px 14px;gap:0"><div class="gt-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="m30"></i><i class="m35"></i></div><div class="gt-row gt-head"><div class="gt-lab"></div><div class="gt-track"><button type="button" class="gt-wk" data-ph="0" style="grid-column:1"><b>Week 1</b><span>Day 0–7</span></button><button type="button" class="gt-wk" data-ph="1" style="grid-column:2"><b>Week 2</b><span>Day 8–14</span></button><button type="button" class="gt-wk" data-ph="2" style="grid-column:3"><b>Week 3</b><span>Day 15–21</span></button><button type="button" class="gt-wk" data-ph="3" style="grid-column:4"><b>Week 4</b><span>Day 22–28</span></button><button type="button" class="gt-wk" data-ph="4" style="grid-column:5 / 7"><b>Week 5</b><span>Day 29–35</span></button><button type="button" class="gt-wk w6" data-ph="5" style="grid-column:7"><b>Launch week</b><span>From Day 35</span></button><span class="gt-ms m0">◆ Day 0 · MOU signed</span><span class="gt-ms m30 big">◆ Day 30 · Lab ready to launch</span><span class="gt-ms m35 big">◆ Day 35 · First student walks in</span></div></div><div class="gt-row"><div class="gt-lab"><b>School</b></div><div class="gt-track"><div class="gb sh" style="grid-column:1">Signs the MOU; onboarding meeting</div><div class="gb cg" style="grid-column:2">Admin orientation; SKAI calendar received</div><div class="gb sh" style="grid-column:3">Community channel live; timetable finalised</div><div class="gb sh" style="grid-column:5">Confirms lab ready to launch</div><div class="gb cg" style="grid-column:7">Runs the timetable; tickets go to the CG AM</div></div></div><div class="gt-row"><div class="gt-lab"><b>Teachers</b></div><div class="gt-track"><div class="gb cg" style="grid-column:2">Weekly engagement collaterals start</div><div class="gb cg" style="grid-column:3">Training pre-reads sent</div><div class="gb cg" style="grid-column:4">Full training: a complete walkthrough of SKAI</div><div class="gb cg" style="grid-column:6">AMA session; post-reads</div><div class="gb cg" style="grid-column:7">Refresher; each runs 2 full classes</div></div></div><div class="gt-row"><div class="gt-lab"><b>Students</b></div><div class="gt-track"><div class="gb cg" style="grid-column:2">Final student list received</div><div class="gb cg" style="grid-column:3">Logins ready on the mission platform</div><div class="gb sh" style="grid-column:6">Logins tested for every student</div><div class="gb sh" style="grid-column:7">First students walk in; each completes a mission</div></div></div><div class="gt-row"><div class="gt-lab"><b>Parents</b></div><div class="gt-track"><div class="gb cg" style="grid-column:2">Engagement collaterals shared</div><div class="gb cg" style="grid-column:3">Collaterals continue</div><div class="gb sh" style="grid-column:7">Onboarded with the Skills Passport</div></div></div><div class="gt-row"><div class="gt-lab"><b>Lab set-up</b></div><div class="gt-track"><div class="gb ch" style="grid-column:1">Space confirmed and handed over</div><div class="gb cg" style="grid-column:2">Set-up work starts</div><div class="gb cg" style="grid-column:3">Wall work done; kits delivered</div><div class="gb cg" style="grid-column:4">Woodwork done, hardware in, set-up complete</div><div class="gb sh" style="grid-column:5">Full lab check; issues fixed</div><div class="gb cg" style="grid-column:7">Inventory checks; data flowing</div></div></div><div class="gt-div"><span>With the school every week</span></div><div class="gt-row drv"><div class="gt-lab"><b>CG Account Manager</b></div><div class="gt-track"><div class="gb cg" style="grid-column:1">Assigned; runs onboarding</div><div class="gb cg" style="grid-column:2">Runs the admin orientation</div><div class="gb cg" style="grid-column:3">Weekly vendor syncs; tracks kits</div><div class="gb cg" style="grid-column:4">Runs the teacher training</div><div class="gb cg" style="grid-column:5">Readiness check</div><div class="gb cg" style="grid-column:6">Teacher AMA; login tests</div><div class="gb cg" style="grid-column:7">On site daily; tickets on the ERP</div></div></div><div class="gt-row drv"><div class="gt-lab"><b>Chrysalis POC</b></div><div class="gt-track"><div class="gb ch" style="grid-column:1">Pitch, recce and MOU</div><div class="gb ch" style="grid-column:2 / 5">Paperwork with the school: PO and documents</div><div class="gb ch" style="grid-column:7">Owns relationship and payments</div></div></div></div>
+    <div class="banner"><span><b>Day 30:</b> lab ready to launch <span class="em">&nbsp;·&nbsp;</span> <b>Day 35:</b> the first students walk in <span class="em">&nbsp;·&nbsp;</span> <b>End of launch week:</b> every student has completed a mission, every teacher has run two classes</span></div>
   </div>
-  <div class="foot"><span class="src">Days count from the MOU signing (Day 0) · launch week is the first five school days after the Day 42 launch</span><span class="pg"></span></div>
+  <div class="foot"><span class="src">Days count from the MOU signing (Day 0) · steps follow the SKAI Lab Launch Tracker (33 steps over five weeks) · launch week is the first five school days from Day 35</span><span class="pg"></span></div>
 </section>
 
 <section class="slide" data-sec="Operating model" data-code="S15" data-title="Engagement through the year">
@@ -1127,7 +1187,7 @@ button.zi:hover,.zi.on{background:var(--blueS)}
       <svg class="tri-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,20 19,78 81,78" fill="#EEF2FB" stroke="#5AA3DE" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
       <div class="gnode g-top"><div class="gname">School</div><p class="xs mu">Principal · lab POC · lab teachers</p><p class="sm">Runs the timetable, hosts the lab, raises tickets, pays quarterly</p></div>
       <div class="gnode g-left"><div class="gname" style="color:var(--blue)">ConveGenius <span class="gwho">CG Account Manager (consultant)</span></div>
-        <ul class="list"><li><b>Product:</b> Mission platform, Swiftee, dashboard</li><li><b>Academics:</b> curriculum and missions</li><li><b>Set-up and training:</b> lab live in 42 days</li><li><b>Support:</b> tickets, inventory, replacements</li><li><b>Data:</b> reports and Skills Passports</li></ul></div>
+        <ul class="list"><li><b>Product:</b> Mission platform, Swiftee, dashboard</li><li><b>Academics:</b> curriculum and missions</li><li><b>Set-up and training:</b> lab ready in 30 days, students in on Day 35</li><li><b>Support:</b> tickets, inventory, replacements</li><li><b>Data:</b> reports and Skills Passports</li></ul></div>
       <div class="gnode g-right"><div class="gname" style="color:#B9480F">Chrysalis <span class="gwho">Chrysalis POC</span></div>
         <ul class="list o"><li><b>First engagement:</b> pitch, recce, MOU</li><li><b>Finances:</b> billing and payments</li><li><b>Collections:</b> recovery and collection SLAs</li><li><b>Paperwork:</b> supports school and CG</li><li><b>Renewal:</b> relationship and referrals</li></ul></div>
       <span class="elab e-l">Day-to-day support, on site and on call</span>
@@ -1173,14 +1233,19 @@ button.zi:hover,.zi.on{background:var(--blueS)}
   <div class="foot"><span class="src">Days counted from the invoice date · the Chrysalis POC owns collections</span><span class="pg"></span></div>
 </section>
 
-<section class="slide divider" data-sec="Financial model" data-code="F1" data-title="CAPEX and pricing">
+<section class="slide divider" data-sec="Financial model" data-code="F1" data-title="No capital from the school">
   <img class="logo" src="logo.png" alt="SKAI Space">
   <div class="dv">
     <div class="dv-l">
       <div class="eb">Financial model · Part 1 of 2</div>
       <div class="dv-num">01</div>
-      <h2 class="ttl dv-ttl">CAPEX and pricing</h2>
-      <p class="sub">What one lab costs, and how the lab is sized so that ₹2,500 a student pays it back in 18 months.</p>
+      <h2 class="ttl dv-ttl">No capital from the school</h2>
+      <p class="sub">SKAI Space funds and sets up the whole lab. The school pays only a per-student fee, and that fee recovers the lab within 18 months.</p>
+      <div class="dv-stats">
+        <div class="dv-stat o"><b>₹0</b><span>capital from the school, before or after launch</span></div>
+        <div class="dv-stat"><b>₹2,500</b><span>per student per year, excl. GST, billed quarterly</span></div>
+        <div class="dv-stat"><b>18 mo</b><span>for SKAI Space to recover the lab from the fee</span></div>
+      </div>
       <div class="dv-parts"></div>
     </div>
     <div class="dv-r"><div class="lbl">In this part</div><div class="dv-list"></div></div>
@@ -1192,7 +1257,7 @@ button.zi:hover,.zi.on{background:var(--blueS)}
   <img class="logo" src="logo.png" alt="SKAI Space">
   <div class="head"><div class="eb">Financial model · Capex <span class="tag-int">Internal · not for schools</span></div>
   <h2 class="ttl">83% of a lab's cost sits in three buckets: that's where the savings are</h2>
-  <p class="sub">One full lab (20 tablets, 260 kits) costs ₹16.85L excl. GST against a ₹15L cap. Share of the total, by category and item.</p></div>
+  <p class="sub">SKAI Space carries this cost, not the school. One full lab (20 tablets, 260 kits) costs ₹16.85L excl. GST against a ₹15L cap. Share of the total, by category and item.</p></div>
   <div class="body" style="grid-template-columns:270px 1fr 300px;grid-template-rows:1fr auto">
     <div class="card" style="justify-content:space-around">
       <div class="lbl">By category</div>
@@ -1220,7 +1285,7 @@ button.zi:hover,.zi.on{background:var(--blueS)}
 <section class="slide" data-sec="Financial model" data-code="S5" data-title="Capex recovery">
   <img class="logo" src="logo.png" alt="SKAI Space">
   <div class="head"><div class="eb">Financial model · Capex recovery <span class="tag-int">Internal · not for schools</span></div>
-  <h2 class="ttl">The capex recovery is designed to be completed in a maximum of 18 months</h2>
+  <h2 class="ttl">The school puts in no capital: the fee is designed to recover the lab within a maximum of 18 months</h2>
   <p class="sub">The price (<b style="color:var(--navy)">₹2,500</b> per student per year) and the recovery (<b style="color:var(--navy)">18 months</b>) are fixed. Fewer students means a smaller lab: pick the students, then change the lab to reach the target.</p></div>
   <div class="body" style="grid-template-columns:480px 1fr">
     <div class="card" style="padding:10px 14px;gap:8px">
@@ -1267,7 +1332,7 @@ button.zi:hover,.zi.on{background:var(--blueS)}
       <div class="eb">Financial model · Part 2 of 2</div>
       <div class="dv-num">02</div>
       <h2 class="ttl dv-ttl">Billing cycle and year 4 onwards</h2>
-      <p class="sub">How a school is billed every quarter, the paperwork behind it, and what happens once the 3-year MOU ends.</p>
+      <p class="sub">The school never pays a capital sum: only a per-student fee each quarter, with the paperwork behind it, and the hardware becomes theirs once the 3-year MOU ends.</p>
       <div class="dv-parts"></div>
     </div>
     <div class="dv-r"><div class="lbl">In this part</div><div class="dv-list"></div></div>
@@ -1295,7 +1360,7 @@ button.zi:hover,.zi.on{background:var(--blueS)}
         <tr><td class="mu">Term</td><td><span class="fill">3 years from</span></td></tr>
       </tbody></table>
     </div>
-    <div class="card t"><div class="lbl">Checks before a PO is accepted</div><ul class="list"><li>Legal name and GSTIN match the MOU entity</li><li>Student count matches the registry</li><li>Rate is excl. GST and matches the rate card</li></ul></div>
+    <div class="card t"><div class="lbl">Checks before a PO is accepted</div><ul class="list"><li>No hardware or set-up line: the programme fee is the only charge</li><li>Legal name and GSTIN match the MOU entity</li><li>Student count matches the registry</li><li>Rate is excl. GST and matches the rate card</li></ul></div>
     </div>
     <div class="col">
       <div class="card">
@@ -1310,7 +1375,7 @@ button.zi:hover,.zi.on{background:var(--blueS)}
         <table style="flex:1"><tbody>
           <tr><td class="mu">Payment terms</td><td><span class="fill">__ days from invoice</span></td></tr>
           <tr><td class="mu">Billing schedule</td><td><span class="fill">as per the invoicing SLAs</span></td></tr>
-          <tr><td class="mu">Delivery</td><td><span class="fill">lab live within 42 days of MOU</span></td></tr>
+          <tr><td class="mu">Delivery</td><td><span class="fill">lab ready within 30 days of MOU; students in on Day 35</span></td></tr>
           <tr><td class="mu">Signed for the school</td><td><span class="fill">name, designation, date</span></td></tr>
           <tr><td class="mu">Signed for the partner</td><td><span class="fill">name, designation, date</span></td></tr>
           <tr><td class="mu">Accepted by ConveGenius</td><td><span class="fill">name, designation, date</span></td></tr>
@@ -1323,12 +1388,12 @@ button.zi:hover,.zi.on{background:var(--blueS)}
 <section class="slide" data-sec="Financial model" data-code="S9" data-title="Invoicing">
   <img class="logo" src="logo.png" alt="SKAI Space">
   <div class="head"><div class="eb">Financial model · Billing</div>
-  <h2 class="ttl">Billed every quarter: the lab is paid back by the sixth payment</h2></div>
+  <h2 class="ttl">No capital upfront: the school pays a quarterly fee from launch, and the lab is paid back by the sixth payment</h2></div>
   <div class="note-top"><span class="badge o" style="width:22px;height:22px;font-size:12px">!</span><span><b>To be discussed with Chrysalis and populated.</b> The figures below are a working proposal based on common industry terms.</span></div>
   <div class="body" style="grid-template-columns:1.5fr 1fr">
     <div class="card cardb" style="padding:8px 14px">
       <table class="tall"><thead><tr><th>Payment</th><th>When</th><th class="num">Amount</th><th class="num">Recovered to date</th></tr></thead><tbody>
-        <tr><td><span class="badge">Q1</span></td><td><b>Lab live (Day 42)</b></td><td class="num">₹2.5L</td><td class="num">₹2.5L</td></tr>
+        <tr><td><span class="badge">Q1</span></td><td><b>Launch (Day 35)</b></td><td class="num">₹2.5L</td><td class="num">₹2.5L</td></tr>
         <tr><td><span class="badge">Q2</span></td><td>Year 1, quarter 2</td><td class="num">₹2.5L</td><td class="num">₹5L</td></tr>
         <tr><td><span class="badge">Q3</span></td><td>Year 1, quarter 3</td><td class="num">₹2.5L</td><td class="num">₹7.5L</td></tr>
         <tr><td><span class="badge">Q4</span></td><td>Year 1, quarter 4</td><td class="num">₹2.5L</td><td class="num">₹10L</td></tr>
@@ -1353,11 +1418,11 @@ button.zi:hover,.zi.on{background:var(--blueS)}
 <section class="slide" data-sec="Financial model" data-code="S7" data-title="Year 4 onwards">
   <img class="logo" src="logo.png" alt="SKAI Space">
   <div class="head"><div class="eb">Financial model · Year 4 onwards</div>
-  <h2 class="ttl">Year 4 onwards: the school owns the hardware, the programme runs on at the same price</h2>
+  <h2 class="ttl">The school never puts in capital, yet owns the hardware from year 4, and the programme runs on at the same price</h2>
   <p class="sub">Nothing restarts after the 3-year MOU. The lab stays, the missions keep coming, and the price and billing cycle do not change.</p></div>
   <div class="body" style="grid-template-rows:auto 1fr auto">
     <div class="ystrip">
-      <div class="yb y1"><b>Year 1</b><span>Lab funded and set up by SKAI Space · ₹10L of ₹15L recovered</span></div>
+      <div class="yb y1"><b>Year 1</b><span>SKAI Space funds the lab; ₹0 from the school · ₹10L of ₹15L recovered</span></div>
       <div class="yb y2" style="background:linear-gradient(90deg,#2D55B5,#F46E36)"><b>Year 2</b><span>Capex fully recovered at month 18</span></div>
       <div class="yb y3"><b>Year 3</b><span>Programme runs; MOU term ends</span></div>
       <div class="yb y4"><b>Year 4 onwards</b><span>School owns the hardware; programme continues</span></div>
@@ -1373,7 +1438,7 @@ button.zi:hover,.zi.on{background:var(--blueS)}
         <div class="ycmp"><div><span>Years 1–3</span><b>₹2,500 · quarterly</b></div><div><span>Year 4 onwards</span><b>₹2,500 · quarterly</b></div></div>
         <p class="xs" style="color:#D6E0FA;margin-top:auto">Once capex is recovered, the same fee pays for the programme itself.</p></div>
     </div>
-    <div class="banner"><b>For the school:</b><span>the lab is theirs from year 4, and the learning keeps going without a new negotiation.</span></div>
+    <div class="banner"><b>For the school:</b><span>no capital at any point, a lab that is theirs from year 4, and learning that keeps going without a new negotiation.</span></div>
   </div>
   <div class="foot"><span class="src"></span><span class="pg"></span></div>
 </section>
@@ -1405,7 +1470,7 @@ button.zi:hover,.zi.on{background:var(--blueS)}
     <div class="card" style="padding:4px 10px"><div class="tw"><table class="td" id="tear"></table></div></div>
     <div class="lagbox"><div class="lbl" style="color:#B9480F;white-space:nowrap">Where SKAI Space lags the leaders today</div><div class="lags" id="lags"></div></div>
   </div>
-  <div class="foot"><span class="src"><span class="hb-key"></span> share of features advertised · overall score counts all 27 onboarding, value and positioning features · ✓ offered · — not offered · ? not assessed · prices excl. GST</span><span class="pg"></span></div>
+  <div class="foot"><span class="src"><span class="hb-key"></span> share of features advertised · overall score counts all 27 onboarding, value and positioning features · ✓ offered · — not offered · ? not assessed · prices excl. GST · grades as each provider advertises, Nov 2026; hover a bar for detail</span><span class="pg"></span></div>
 </section>
 
 <section class="slide" data-sec="Market positioning" data-code="M3" data-title="White space and price">
@@ -1525,9 +1590,9 @@ var CC=(function(){var S={},byod=false,n=450;
     draw()});
   return {draw:draw}})();
 
-/* MOU to launch: six weeks, one source for the Gantt and its step lists */
-var PH=[{"n": "Week 1 · Day 0–7", "w": "Day 0–7"}, {"n": "Week 2 · Day 8–14", "w": "Day 8–14"}, {"n": "Week 3 · Day 15–21", "w": "Day 15–21"}, {"n": "Week 4 · Day 22–28", "w": "Day 22–28"}, {"n": "Week 5 · Day 29–35", "w": "Day 29–35"}, {"n": "Week 6 · Day 36–42", "w": "Day 36–42"}, {"n": "Launch week · First week in school", "w": "First week in school"}];
-var CK=[[0, "Sign MOU between school and SKAI Space", "ch", "Day 0"], [0, "Recce: grades, sections per grade, students per section", "ch", "Day 1–3"], [0, "Recce: lab size, ambience, lighting; effort to set up lab infra", "ch", "Day 1–3"], [0, "School assigns one lab POC (not a teacher)", "ch", "Day 1–5"], [0, "Align school POC and principal on the lab operating model", "ch", "Day 3–5"], [0, "Ensure working Wi-Fi in the lab space with the school POC", "ch", "Day 3–7"], [0, "Fix dates for the teacher orientation (week 2) and the full-day workshop (week 4)", "ch", "Day 5–7"], [1, "Room handed over to the SKAI Ops team for branding and set-up", "ch", "Day 8"], [1, "School entrance board branding", "cg", "Day 8–10"], [1, "Set up walls; finalise the wall design vendor on a strict timeline", "cg", "Day 8–21"], [1, "Finalise kit delivery: vendor to school, or vendor to CG to school", "cg", "Day 8–12"], [1, "Align with the school on MDM install for the Mission platform", "ch", "Day 8–14"], [1, "Finalise the training deck: narrative, vision, skills, operating model, SOP", "cg", "Day 8–21"], [1, "Teacher orientation on the SKAI platform and missions", "cg", "Day 10–14"], [2, "Collect the student registry from the school in the agreed Excel format", "cg", "Day 15–17"], [2, "Process the registry in the prescribed format, under DPDP guidelines", "cg", "Day 17–21"], [3, "Furniture and fabrication work done", "cg", "Day 22–28"], [3, "Load the Mission platform and Swiftee on tablets before shipping", "cg", "Day 22–25"], [3, "Set up inventory tracking from packaging to delivery", "cg", "Day 22–25"], [3, "Full-day teacher workshop in school, with the school POC", "cg", "Day 22–28"], [3, "Train teachers and the POC on the lab scheduler", "cg", "Day 22–28"], [4, "Ship tablets in the required number", "cg", "Day 29"], [4, "Ship the first set of builder activity kits: finalised, packed, branded", "cg", "Day 29"], [4, "School confirms receipt of hardware and kits", "ch", "Day 31–32"], [4, "Generate Mission platform login IDs and passwords for students", "cg", "Day 31–33"], [4, "Set up hardware in the lab: internet, devices charged, software running", "sh", "Day 31–35"], [4, "Share inventory SLAs with the school: protocol and escalation matrix", "cg", "Day 31–35"], [4, "Finalise parent collaterals for lab kick-off", "cg", "Day 31–35"], [5, "Test the lab end to end: every device, login and mission", "sh", "Day 36–38"], [5, "Agree timetable: 1 period per week per section per grade", "sh", "Day 36–38"], [5, "Share teacher collaterals; open Q&A close to launch", "cg", "Day 36–41"], [5, "School shares messaging and collaterals with parents", "ch", "Day 39–41"], [5, "Mini launch event in school, if needed", "sh", "Day 39–41"], [5, "Launch: the first batch of students arrives in the lab", "sh", "Day 42"], [6, "Student orientation; every student logs in", "sh", "School day 1–2"], [6, "Every student in every grade completes one mission", "sh", "School day 1–5"], [6, "Teacher refresher; each teacher runs at least 2 end-to-end classes", "cg", "School day 1–5"], [6, "CG Account Manager on site: daily check-in to resolve queries", "cg", "School day 1–5"], [6, "Login, mission and Swiftee data stored on the backend", "cg", "School day 1–5"], [6, "School escalates to the CG Account Manager; tickets raised on the ERP", "cg", "School day 1–5"], [6, "Parents onboarded with Skills Passport collaterals", "sh", "School day 3–5"]];
+/* MOU to launch: the SKAI Lab Launch Tracker, five weeks plus launch week. Lab ready on Day 30, first student on Day 35 */
+var PH=[{"n": "Week 1 · Day 0–7", "w": "Kick-off and lab handover"}, {"n": "Week 2 · Day 8–14", "w": "Orientation and student data"}, {"n": "Week 3 · Day 15–21", "w": "Logins, timetable and kits"}, {"n": "Week 4 · Day 22–28", "w": "Lab build and teacher training"}, {"n": "Week 5 · Day 29–35", "w": "Lab ready on Day 30 · first student on Day 35"}, {"n": "Launch week · from Day 35", "w": "First five school days"}];
+var CK=[[0, "Sign the MOU with the school management", "ch", "Day 0"], [0, "Assign a SKAI account manager to the school", "cg", "Day 0–3"], [0, "Onboarding meeting: account manager with the school management", "cg", "Day 0–3"], [0, "Share welcome material with the school", "cg", "Day 0–3"], [0, "Confirm the lab space is ready for set-up", "ch", "Day 4–7"], [0, "Schedule the orientation session with the school admin", "ch", "Day 4–7"], [0, "Create a WhatsApp group with the school team", "cg", "Day 4–7"], [0, "Hand the lab space over to the SKAI set-up team", "ch", "Day 4–7"], [1, "Start weekly teacher engagement collaterals: articles, posts, infographics, polls and videos", "cg", "Day 8–11"], [1, "Run the orientation session for the school admin", "cg", "Day 12–14"], [1, "Receive the final student list from the school", "cg", "Day 12–14"], [1, "Send the SKAI calendar to the school", "cg", "Day 12–14"], [1, "Share parent engagement collaterals", "cg", "Day 12–14"], [1, "Continue lab set-up work", "cg", "Day 8–14"], [2, "Take the school community channel live", "cg", "Day 15–18"], [2, "Complete wall work in the lab", "cg", "Day 15–18"], [2, "Send teacher training pre-reads", "cg", "Day 15–18"], [2, "Make student logins ready on the mission platform", "cg", "Day 19–21"], [2, "Keep sharing parent engagement collaterals", "cg", "Day 19–21"], [2, "Finalise the SKAI timetable with the school", "sh", "Day 19–21"], [2, "Deliver kits to the school", "cg", "Day 19–21"], [3, "Complete woodwork in the lab", "cg", "Day 22–25"], [3, "Deliver hardware to the school", "cg", "Day 22–25"], [3, "Keep sharing teacher engagement collaterals", "cg", "Day 22–25"], [3, "Complete set-up inside the lab", "cg", "Day 22–25"], [3, "Teacher training: a complete walkthrough of SKAI", "cg", "Day 26–28"], [3, "Share the teacher feedback form after the training", "cg", "Day 26–28"], [4, "Full lab check: safety, kits, hardware, software and lighting", "sh", "Day 29–30"], [4, "Fix every issue found in the lab check", "cg", "Day 29–30"], [4, "Confirm the lab is ready to launch", "sh", "Day 30"], [4, "AMA session for teachers", "cg", "Day 31–33"], [4, "Share post-reads; keep the feedback form open", "cg", "Day 31–33"], [4, "Test Swiftee and PAL logins for every student and teacher", "sh", "Day 31–34"], [5, "The first students walk into the lab", "sh", "Day 35"], [5, "Student orientation; every student logs in", "sh", "School day 1–2"], [5, "Every student in every grade completes one mission", "sh", "School day 1–5"], [5, "Teacher refresher; each teacher runs at least 2 end-to-end classes", "cg", "School day 1–5"], [5, "CG Account Manager on site: daily check-in to resolve queries", "cg", "School day 1–5"], [5, "Login, mission and Swiftee data stored on the backend", "cg", "School day 1–5"], [5, "School escalates to the CG Account Manager; tickets raised on the ERP", "cg", "School day 1–5"], [5, "Parents onboarded with Skills Passport collaterals", "sh", "School day 3–5"]];
 var ON={ch:['Chrysalis','o-ch'],cg:['CG','o-cg'],sh:['Shared','o-sh']};
 function win(p){return p.w}
 
@@ -1547,7 +1612,7 @@ function win(p){return p.w}
   $('cycle').innerHTML=o})();
 /* FAQ slider */
 (function(){var A=null;
-var FQ=[["General · Lab design", [["What exactly is SKAI Space?", "A future-skills space inside your school. Students learn AI, robotics, electronics and more through hands-on missions, guided by Swiftee, the AI companion."], ["How is it different from a robotics or STEM lab?", "The skill is the point, not the kit. Domains are carriers; every mission builds one of eight skills and leaves evidence parents can see."], ["Which grades is it for?", "Grades 1 to 10. Missions grow with age: guided missions for younger students, open-ended challenges for older ones."], ["Which domains and skills does it cover?", "Six carrier domains (AI and data, design, electronics, entrepreneurship, robotics, structures) and eight transferable skills."], ["Does it meet the CBSE Composite Skills Lab requirement?", "Yes. It is built for the Composite Skills Lab and mapped to Kaushal Bodh and AI and Computational Thinking."], ["What does the lab include?", "20 tablets with keyboards and headphones, STEM kits, furniture and branding, a TV panel, storage, Skills Passports and device management."], ["How is it priced?", "₹2,500 per student per year, excl. GST, billed every quarter."], ["How long is the commitment?", "A 3-year MOU."], ["What happens after year 3?", "The school owns the hardware, and the programme keeps running at the same ₹2,500 per student per year, billed quarterly."], ["How much space does the lab need?", "A minimum of 650 sq ft, with a working internet connection."], ["Can we use our existing computer lab?", "Not for now: the lab offering includes the tablet hardware. The space of a computer lab can be used for SKAI Space, though."]]], ["Pre-launch", [["How long does set-up take?", "42 days (six weeks) from signed MOU to a working lab, then a hand-held launch week."], ["What does the school need to provide?", "A room, working internet, one lab POC (not a teacher), timetable slots and student details for the registry."], ["Who from the school needs to be involved?", "The principal, a lab POC and the teachers who will run the lab."], ["Do we need to change our timetable?", "No. One period a week per section, inside your regular timetable."], ["When is teacher training, and how long is it?", "An orientation on the SKAI platform and missions in week 2, a full-day workshop in week 4, then a refresher in launch week."], ["Who installs the furniture, devices and kits?", "ConveGenius and its vendors handle set-up end to end."], ["What student data do we share?", "A student registry in our Excel template, processed under India's DPDP Act."], ["How do we tell parents about the lab?", "You get ready-made collaterals and a Skills Passport explainer to send to parents."], ["Is there a launch event?", "An optional mini launch in the school, planned together."], ["What internet connection do we need?", "A working 4G or 5G internet connection."], ["Can we see a demo before signing?", "Yes. Demo missions can be accessed before signing."]]], ["Inventory management", [["How will the school replace damaged materials?", "Raise it with the CG Account Manager; a ticket is raised and resolved within the replacement SLA."], ["What if a device stops working?", "The CG Account Manager logs a ticket and the device is repaired or swapped within the SLA."], ["How are kits and consumables refilled?", "Every year at the Q3 principal review; extra refills go through the CG Account Manager."], ["How are devices kept updated and secure?", "Device management licences let ConveGenius push updates and new missions remotely."], ["Who keeps the inventory safe day to day?", "The school and the lab coordinator."], ["What if kits are lost or stolen?", "Kits can be replaced under the replacement SLAs and timelines."], ["Who owns the hardware during the MOU?", "SKAI Space owns the hardware for the first 3 years. The school owns it from year 4 onwards."], ["How fast are replacements made?", "Kits are replaced within 1 to 2 weeks, depending on the type of replacement request."]]], ["Classroom management · Teachers", [["Who runs the sessions?", "Your teachers, after an orientation and a full-day workshop. Swiftee guides students, so teachers facilitate rather than lecture."], ["Do teachers need to know robotics or AI?", "No. Swiftee and a step-by-step teacher playbook carry the subject."], ["How will the teacher run the classroom?", "With the teacher interface provided, which also manages the student seating plan."], ["How do teachers schedule missions?", "On the classroom interface: pick the grade, assign missions and see the timetable."], ["What does Swiftee do in class?", "Gives hints, checks reasoning and nudges reflection for every student."], ["How do teachers see student progress?", "The skill dashboard shows missions completed and skill growth by student and class."], ["What support do teachers get during the year?", "Regular check-ins from the CG Account Manager and refresher training when needed."], ["What if a lab teacher leaves?", "The CG Account Manager arranges training for the new teacher; Swiftee keeps sessions on track meanwhile."], ["How long is a session, and how many students can join?", "Up to 45 minutes, for up to 30 students. With more than 30, the class is split into two cohorts that run separately."], ["Is there a plan for every session?", "Yes. Each session can be planned, and its mission is decided in advance."]]], ["School management · School admin", [["How do we run the lab as a school?", "With the school interface: plan calendars, run timetables, upload student data, see the signals dashboard and school-level summary metrics."], ["Who do we contact for help?", "Your CG Account Manager, in person and on call through the year."], ["How do we raise a ticket or escalate?", "Tell the CG Account Manager; tickets are logged on the ERP and tracked to the SLA."], ["How do we see that students are progressing?", "A dashboard, a usage report each term and a year-end impact report."], ["How do parents see their child's progress?", "Through the QR-linked Skills Passport, and at the student showcase every Q2."], ["How does billing work?", "Quarterly invoices, billed in advance, as agreed in the MOU."], ["Who handles the MOU and payments?", "The Chrysalis POC."], ["How is student data kept safe?", "It is processed under India's DPDP Act; ConveGenius owns data handling and support."]]]];
+var FQ=[["General · Lab design", [["What exactly is SKAI Space?", "A future-skills space inside your school. Students learn AI, robotics, electronics and more through hands-on missions, guided by Swiftee, the AI companion."], ["How is it different from a robotics or STEM lab?", "The skill is the point, not the kit. Domains are carriers; every mission builds one of eight skills and leaves evidence parents can see."], ["Which grades is it for?", "Grades 1 to 10. Missions grow with age: guided missions for younger students, open-ended challenges for older ones."], ["Which domains and skills does it cover?", "Six carrier domains (AI and data, design, electronics, entrepreneurship, robotics, structures) and eight transferable skills."], ["Does it meet the CBSE Composite Skills Lab requirement?", "Yes. It is built for the Composite Skills Lab and mapped to Kaushal Bodh and AI and Computational Thinking."], ["What does the lab include?", "20 tablets with keyboards and headphones, STEM kits, furniture and branding, a TV panel, storage, Skills Passports and device management."], ["How is it priced?", "₹2,500 per student per year, excl. GST, billed every quarter. The school puts in no capital: SKAI Space funds the lab."], ["How long is the commitment?", "A 3-year MOU."], ["What happens after year 3?", "The school owns the hardware, and the programme keeps running at the same ₹2,500 per student per year, billed quarterly."], ["How much space does the lab need?", "A minimum of 650 sq ft, with a working internet connection."], ["Can we use our existing computer lab?", "Not for now: the lab offering includes the tablet hardware. The space of a computer lab can be used for SKAI Space, though."]]], ["Pre-launch", [["How long does set-up take?", "30 days from the signed MOU to a launch-ready lab. The first students walk in on Day 35, followed by a hand-held launch week."], ["What does the school need to provide?", "A room, working internet, one lab POC (not a teacher), timetable slots and student details for the registry."], ["Who from the school needs to be involved?", "The principal, a lab POC and the teachers who will run the lab."], ["Do we need to change our timetable?", "No. One period a week per section, inside your regular timetable."], ["When is teacher training, and how long is it?", "Pre-reads in week 3, a full training (a complete walkthrough of SKAI) in week 4, an AMA session in week 5, then a refresher in launch week."], ["Who installs the furniture, devices and kits?", "ConveGenius and its vendors handle set-up end to end."], ["What student data do we share?", "A student registry in our Excel template, processed under India's DPDP Act."], ["How do we tell parents about the lab?", "You get ready-made collaterals and a Skills Passport explainer to send to parents."], ["Is there a launch event?", "An optional mini launch in the school, planned together."], ["What internet connection do we need?", "A working 4G or 5G internet connection."], ["Can we see a demo before signing?", "Yes. Demo missions can be accessed before signing."]]], ["Inventory management", [["How will the school replace damaged materials?", "Raise it with the CG Account Manager; a ticket is raised and resolved within the replacement SLA."], ["What if a device stops working?", "The CG Account Manager logs a ticket and the device is repaired or swapped within the SLA."], ["How are kits and consumables refilled?", "Every year at the Q3 principal review; extra refills go through the CG Account Manager."], ["How are devices kept updated and secure?", "Device management licences let ConveGenius push updates and new missions remotely."], ["Who keeps the inventory safe day to day?", "The school and the lab coordinator."], ["What if kits are lost or stolen?", "Kits can be replaced under the replacement SLAs and timelines."], ["Who owns the hardware during the MOU?", "SKAI Space owns the hardware for the first 3 years. The school owns it from year 4 onwards."], ["How fast are replacements made?", "Kits are replaced within 1 to 2 weeks, depending on the type of replacement request."]]], ["Classroom management · Teachers", [["Who runs the sessions?", "Your teachers, after the pre-launch training and AMA. Swiftee guides students, so teachers facilitate rather than lecture."], ["Do teachers need to know robotics or AI?", "No. Swiftee and a step-by-step teacher playbook carry the subject."], ["How will the teacher run the classroom?", "With the teacher interface provided, which also manages the student seating plan."], ["How do teachers schedule missions?", "On the classroom interface: pick the grade, assign missions and see the timetable."], ["What does Swiftee do in class?", "Gives hints, checks reasoning and nudges reflection for every student."], ["How do teachers see student progress?", "The skill dashboard shows missions completed and skill growth by student and class."], ["What support do teachers get during the year?", "Regular check-ins from the CG Account Manager and refresher training when needed."], ["What if a lab teacher leaves?", "The CG Account Manager arranges training for the new teacher; Swiftee keeps sessions on track meanwhile."], ["How long is a session, and how many students can join?", "Up to 45 minutes, for up to 30 students. With more than 30, the class is split into two cohorts that run separately."], ["Is there a plan for every session?", "Yes. Each session can be planned, and its mission is decided in advance."]]], ["School management · School admin", [["How do we run the lab as a school?", "With the school interface: plan calendars, run timetables, upload student data, see the signals dashboard and school-level summary metrics."], ["Who do we contact for help?", "Your CG Account Manager, in person and on call through the year."], ["How do we raise a ticket or escalate?", "Tell the CG Account Manager; tickets are logged on the ERP and tracked to the SLA."], ["How do we see that students are progressing?", "A dashboard, a usage report each term and a year-end impact report."], ["How do parents see their child's progress?", "Through the QR-linked Skills Passport, and at the student showcase every Q2."], ["How does billing work?", "Quarterly invoices, billed in advance, as agreed in the MOU."], ["Who handles the MOU and payments?", "The Chrysalis POC."], ["How is student data kept safe?", "It is processed under India's DPDP Act; ConveGenius owns data handling and support."]]]];
 var cat=0,page=0,PER=6;
 function render(){var items=FQ[cat][1],pages=Math.ceil(items.length/PER),h='';
   for(var pi=0;pi<pages;pi++){h+='<div class="fq-page">'+items.slice(pi*PER,pi*PER+PER).map(function(q,k){var n=pi*PER+k+1;
@@ -1616,6 +1681,16 @@ $('dg').innerHTML=g;
 var SK=[["Computational thinking","Seeing a problem from multiple angles"],["Reasoning","Deductive, inductive, analytical"],["Logical thinking","Structure, sequence, cause and consequence"],["Communication","Explaining, persuading, defending an idea"],["Empathy","Understanding people and context"],["Understanding","Genuine comprehension, not recall"],["Judgment","Is it worth doing, true, and good?"],["Self-direction & agency","Setting your own roadmap; starting unasked"]];
 $('skills').innerHTML=SK.map(function(s,i){return '<div class="hrow" style="align-items:flex-start;gap:8px"><span class="badge'+(i>3?' c':'')+'" style="width:24px;height:24px;font-size:11.5px">'+(i+1)+'</span><div><b class="sm" style="color:var(--navy);display:block;line-height:1.25">'+esc(s[0])+'</b><span class="xs mu">'+esc(s[1])+'</span></div></div>'}).join('');
 
+/* curriculum mapping: national curricula and guidelines, grade by grade */
+var FW=[{"t": "Our curriculum", "n": "SKAI Space missions", "by": "40 missions a grade, 4 steps each", "c": "#F46E36", "lo": 1, "hi": 10, "dz": [1, 2, 10], "us": 1, "a": "16 solo, 16 team and 8 teacher-led missions in every grade", "m": "Grades 3–9 live, 1–2 and 10 in design; every mission adds evidence to the Skills Passport", "tip": "<b>SKAI Space</b><br>One curriculum across Grades 1–10, mapped against every framework below"}, {"t": "National policy", "n": "NEP 2020", "by": "Ministry of Education", "c": "#223D87", "lo": 1, "hi": 10, "more": "→12", "a": "Experiential, competency-based learning; vocational exposure and coding from Grade 6", "m": "Every mission is hands-on: understand, make, innovate, reflect, and it leaves evidence of the skill", "tip": "<b>NEP 2020</b><br>Covers every school stage; asks for experiential, competency-based learning, with vocational exposure and coding from the middle stage"}, {"t": "Curriculum framework", "n": "NCF-SE 2023", "by": "NCERT · vocational education", "c": "#2D55B5", "lo": 6, "hi": 8, "a": "Vocational education in Grades 6–8 through three forms of work", "m": "Missions cover two of the three: machines and materials, and human services (design, entrepreneurship)", "tip": "<b>NCF-SE 2023</b><br>Three forms of work in Grades 6–8: work with life forms, with machines and materials, and in human services"}, {"t": "CBSE curriculum", "n": "CT &amp; AI curriculum", "by": "CBSE · from 2026–27", "c": "#1E9CC8", "lo": 3, "hi": 8, "a": "Computational thinking from Class 3; AI concepts and ethics in Classes 6–8", "m": "CT strands and AI outcomes built into missions; AI ethics (bias, human in the loop) in Grades 7–8", "tip": "<b>CBSE CT &amp; AI</b><br>About 50 hours a year in Classes 3–5 and 100 in Classes 6–8: four CT strands first, then AI concepts, outcomes and ethics"}, {"t": "NCERT curriculum", "n": "Kaushal Bodh", "by": "NCERT · pre-vocational education", "c": "#1E8A7E", "lo": 6, "hi": 8, "a": "Three projects a year, one per form of work, assessed with a portfolio", "m": "Ready projects for machines and materials in Grades 6–8; the Skills Passport works as the portfolio", "tip": "<b>Kaushal Bodh</b><br>Three projects a year in Classes 6–8. Assessed through a written test, viva, portfolio, teacher observation and activity book"}, {"t": "Lab mandate", "n": "Composite Skill Lab", "by": "CBSE Circular Skill-75/2024", "c": "#5E4FA6", "lo": 6, "hi": 10, "more": "→12", "a": "A multi-skill lab for Classes 6–12, in every CBSE school by 22 Aug 2027", "m": "The SKAI room is the lab: 650 sq ft, multi-domain kits, tablets and a timetabled skill period", "tip": "<b>Composite Skill Lab</b><br>One 600 sq ft lab for Classes 6–12, or two 400 sq ft labs. Required for new affiliation; existing schools by 22 Aug 2027"}];
+(function(){var h='<div class="cm-r cm-h"><span>Framework</span><div class="cm-ticks">'+[1,2,3,4,5,6,7,8,9,10].map(function(g){return '<i>'+g+'</i>'}).join('')+'</div><span>What it asks</span><span>How SKAI Space maps to it</span></div>';
+  h+=FW.map(function(f){var cells='';for(var g=1;g<=10;g++){var on=g>=f.lo&&g<=f.hi,dz=f.dz&&f.dz.indexOf(g)>=0;cells+='<i class="'+(dz?'dz':on?'on':'')+'"></i>'}
+    var span=f.lo===f.hi?'Grade '+f.lo:'Grades '+f.lo+'–'+(f.more?'12':f.hi);
+    return '<div class="cm-r'+(f.us?' us':'')+'" style="--c:'+f.c+'" data-tip="'+esc(f.tip)+'"><div class="cm-n"><span class="t">'+f.t+'</span><b>'+f.n+'</b><span class="by">'+f.by+'</span></div>'+
+      '<div class="cm-g" aria-label="'+span+'"><div class="cm-s">'+cells+'</div><span class="cm-more">'+(f.more||'')+'</span></div>'+
+      '<div class="cm-a">'+f.a+'</div><div class="cm-m">'+f.m+'</div></div>'}).join('');
+  $('cmap').innerHTML=h})();
+
 
 /* market positioning charts */
 var MK={"names": ["STEMpedia", "STEMROBO", "Robocraze", "Edubull", "CognoSpace", "Grobots", "RoboSpecies", "STEMbotix", "Next Skills 360", "OLL", "Meritus AI", "Avishkaar", "Creya"], "groups": {"Standardized distribution / onboarding element": [["Direct school enquiry / consultation", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], ["Distributor / channel-partner programme", [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]], ["CSR implementation route advertised", [1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0]], ["GeM vendor registration / credentials advertised", [0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]], ["Physical lab layout / configuration planning", [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0]], ["Physical lab installation", [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0]], ["School-teacher training / induction", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1]], ["Vendor-provided educator option", [0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0]], ["Continuing implementation / academic / technical support", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1]], ["Explicit maintenance / AMC service", [0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0]], ["Published implementation timeline", [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0]]], "Standardized Value Proposition": [["Apply classroom concepts through practical projects", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], ["Build coding, AI, robotics or engineering capabilities", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], ["Develop creativity, critical thinking and problem-solving", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], ["Help teachers deliver practical learning confidently", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], ["Reduce school staffing or lab-upkeep burden", [0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0]], ["Recognize student achievement through showcases, competitions or certificates", [1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1]], ["Make learning visible to parents", [1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0]], ["Improve use of existing lab investments", [0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]]], "Standardized positioning": [["Explicit Composite Skill Lab category", [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0]], ["CSL compliance / inspection readiness", [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0]], ["One provider for physical lab design and installation", [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0]], ["Curriculum-led learning and progression", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], ["Managed delivery / vendor educator option", [0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0]], ["Published entry-to-premium lab tiers", [0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0]], ["Academic partnership / education accreditation highlighted", [0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0]], ["Existing-lab reuse, upgrade or activation", [0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]]]}};
@@ -1673,6 +1748,25 @@ $('quad').innerHTML=o;
 function hb(v,m){var f=v/m,a=f*2*Math.PI,x=8+7*Math.sin(a),y=8-7*Math.cos(a),large=f>.5?1:0;
   var path=f>=1?'<circle cx="8" cy="8" r="7" fill="#223D87"/>':f<=0?'':'<path d="M8 8 L8 1 A7 7 0 '+large+' 1 '+x.toFixed(2)+' '+y.toFixed(2)+' Z" fill="#223D87"/>';
   return '<span class="hb"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#DDE3F0"/>'+path+'<circle cx="8" cy="8" r="7" fill="none" stroke="#223D87" stroke-width="1"/></svg>'+v+'/'+m+'</span>'}
+/* grades each provider advertises on its own site, Nov 2026 (KG = 0) */
+var GR={'STEMpedia':[1,12,'Grade-wise coding, AI and robotics curriculum for Grades 1–12'],
+ 'STEMROBO':[3,12,'Grade-wise certified lab curriculum for Classes 3–12'],
+ 'Robocraze':[3,10,'Grade-wise robotics curriculum for Classes 3–10'],
+ 'Edubull':[1,12,'Vishwakar AI & Robotics Lab: Class 1–12 curriculum'],
+ 'CognoSpace':[3,9,'650+ activities for Grades III–IX'],
+ 'Grobots':[0,9,'Pre-primary to Grade 9 (Toto pre-primary–2, curriculum 3–9); Composite Skills Lab for Grades 6–10'],
+ 'RoboSpecies':[3,12,'Curriculum from Class 3 through Class 12'],
+ 'STEMbotix':[5,12,'AI & Robotics Lab pathway for Class 5 to 12'],
+ 'Next Skills 360':[1,12,'Products for Classes 1–12; xSTREAM Labs for Classes 6–12'],
+ 'OLL':[1,10,'Programmes for Grades 1–10; Robotics & AI Lab for Grades 1–8'],
+ 'Meritus AI':[0,12,'K–12 kits and courses: screen-free kits to Grade 5, AI kits to Grade 12'],
+ 'Avishkaar':[1,12,'Innovator Curriculum for Grades I–XII'],
+ 'Creya':[1,12,'About 900 hours of curriculum across Grades 1–12'],
+ 'SKAI Space':[1,10,'Grades 1–10: Grades 3–9 live, Grades 1–2 and 10 in design']};
+function gbar(n){var g=GR[n];if(!g)return '<td class="gcell"><span class="q">?</span></td>';var us=n==='SKAI Space',w=5;
+  var svg='<svg viewBox="0 0 65 10" aria-hidden="true"><rect x="0" y="2" width="65" height="6" rx="3" fill="#E4EAF8"/><rect x="'+(g[0]*w)+'" y="2" width="'+((g[1]-g[0]+1)*w)+'" height="6" rx="3" fill="'+(us?'#F46E36':'#2D55B5')+'"/></svg>';
+  var lab=(g[0]===0?'KG':g[0])+'–'+g[1];
+  return '<td class="gcell" data-tip="'+esc('<b>'+esc(n)+'</b><br>'+esc(g[2]))+'"><span class="gbar">'+svg+lab+'</span></td>'}
 var PRICE={'Grobots':'₹1.8L–15L','STEMbotix':'₹3.0L–12.0L','Robocraze':'₹2.0L–6.5L','SKAI Space':'₹0'};
 var EXTRA={'SKAI Space':[1,1]};/* evidence passport, mission-aware AI */
 var DIFF=[[D,'Vendor-provided educator option','Vendor educator'],[D,'Explicit maintenance / AMC service','Maintenance'],[V,'Make learning visible to parents','Parents see learning'],[P,'Existing-lab reuse, upgrade or activation','Lab reuse'],[P,'Published entry-to-premium lab tiers','Published tiers'],[D,'GeM vendor registration / credentials advertised','GeM'],[P,'Academic partnership / education accreditation highlighted','Accreditation']];
@@ -1685,11 +1779,11 @@ var top=rows.filter(function(r){return r.n!=='SKAI Space'}).slice(0,6);
 var LAG=[[D,'Vendor-provided educator option','No managed-educator option'],[P,'Published entry-to-premium lab tiers','No published price tiers'],[P,'Academic partnership / education accreditation highlighted','No accreditation']];
 $('lags').innerHTML=LAG.map(function(l){var who=ALL.filter(function(n,j){return j<N.length&&val(l[0],l[1],j)&&top.some(function(t){return t.n===n})});
   return '<div class="lag"><b>'+l[2]+'</b><span>Offered by '+(who.join(', ')||'none of the top 6')+'</span></div>'}).join('');
-var th='<thead><tr><th>Provider</th><th class="num">Score</th><th class="grp">Onboarding</th><th>Value promise</th><th>Positioning</th>'+DIFF.map(function(d,i){return '<th'+(i===0?' class="grp"':'')+'>'+d[2]+'</th>'}).join('')+'<th class="grp">Skills Passport</th><th>Mission-aware AI</th><th class="grp">Upfront price</th></tr></thead>';
+var th='<thead><tr><th>Provider</th><th>Grades<span class="gax">KG to 12</span></th><th class="num">Score</th><th class="grp">Onboarding</th><th>Value promise</th><th>Positioning</th>'+DIFF.map(function(d,i){return '<th'+(i===0?' class="grp"':'')+'>'+d[2]+'</th>'}).join('')+'<th class="grp">Skills Passport</th><th>Mission-aware AI</th><th class="grp">Upfront price</th></tr></thead>';
 var tb=rows.map(function(r){var us=r.n==='SKAI Space';
   var cells=DIFF.map(function(d,i){var v=val(d[0],d[1],r.j);return '<td'+(i===0?' class="grp"':'')+'>'+(v?'<span class="y">✓</span>':'<span class="n">—</span>')+'</td>'}).join('');
   var ex=us?'<td class="grp"><span class="y">✓</span></td><td><span class="y">✓</span></td>':(r.n==='Edubull'?'<td class="grp"><span class="q">?</span></td><td><span class="q">?</span></td>':'<td class="grp"><span class="n">—</span></td><td><span class="n">—</span></td>');
-  return '<tr'+(us?' class="us"':'')+'><td>'+esc(r.n)+'</td><td class="num sc">'+r.t+'/27</td><td class="grp">'+hb(r.d,11)+'</td><td>'+hb(r.v,8)+'</td><td>'+hb(r.p,8)+'</td>'+cells+ex+'<td class="grp" style="white-space:nowrap;'+(us?'font-weight:700;color:#B9480F':'color:var(--mu)')+'">'+(PRICE[r.n]||'on request')+'</td></tr>'}).join('');
+  return '<tr'+(us?' class="us"':'')+'><td>'+esc(r.n)+'</td>'+gbar(r.n)+'<td class="num sc">'+r.t+'/27</td><td class="grp">'+hb(r.d,11)+'</td><td>'+hb(r.v,8)+'</td><td>'+hb(r.p,8)+'</td>'+cells+ex+'<td class="grp" style="white-space:nowrap;'+(us?'font-weight:700;color:#B9480F':'color:var(--mu)')+'">'+(PRICE[r.n]||'on request')+'</td></tr>'}).join('');
 $('tear').innerHTML=th+'<tbody>'+tb+'</tbody>';
 
 /* white space bars */
