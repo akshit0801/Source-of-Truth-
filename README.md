@@ -32,9 +32,29 @@ Upload the whole folder, keeping every file at the top level next to `index.html
 | `passport.jpg` | Skills Passport cover |
 | `thumb-*.jpg` | Mission thumbnails for the Experience it slide |
 
+## Pitching to a school: hide the financial model
+
+Use the unlabelled on/off switch at the top right. Off removes the seven financial-model slides from the deck: the section tab, the cover agenda, Back / Next and the page numbers all skip them, so the deck reads as 18 slides. The setting is remembered in that browser. A link ending `?finance=off` (for example `https://your-site/?finance=off`) always opens with the financial model hidden, and `?finance=on` shows it.
+
+## Certification logos (slide 2)
+
+Slide 2 shows "Certified by Google · AWS · Adobe". To show the official logos instead of the names, add the logo files from each partner's certification or brand kit to this folder, named exactly:
+
+`logo-google.svg`, `logo-aws.svg`, `logo-adobe.svg` (`.png` also works)
+
+Each one replaces its name as soon as the file is there. Use a version that reads on white; it is shown about 15 px tall.
+
 Fonts load from Google Fonts. The "Play" buttons on the Experience it slide open the live missions in a new tab, so both need internet.
 
-## What changed in this version (Dec 2026)
+## What changed in this version (3 Dec 2026)
+
+- **Nominal upfront fee:** every "zero upfront" or "no capital" line now says the school pays a nominal one-time fee at the MOU and SKAI Space funds the rest of the lab. The amount is not stated anywhere yet; the billing table shows it as "To agree".
+- **Product pop-ups (slide 3):** clicking Mission platform, Swiftee or Skills Passport and dashboard opens a full product card: what it is, what it does, who uses it and how it differs.
+- **Financial model switch:** see above.
+- **Market map moats (slide 23):** "Skills-first, mapped to CBSE" moved up to second.
+- **Certification logos (slide 2):** logo slots, see above.
+
+## Earlier changes (Dec 2026)
 
 - **MOU to launch (slide 12):** rebuilt from the SKAI Lab Launch Tracker. The lab is ready to launch on Day 30 and the first student walks in on Day 35. Each week button lists the tracker's 33 steps, with an owner and a day window for each. The full lab check moved to Days 29–30 so that the lab is ready on Day 30.
 - **30 / 35-day timeline everywhere:** the slide 3 stat, governance, the PO delivery line, the billing Q1 row and the FAQs now match.
