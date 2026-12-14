@@ -893,16 +893,6 @@ button.zi:hover,.zi.on{background:var(--blueS)}
 .cert img{height:15px;width:auto;max-width:64px;display:block;object-fit:contain}
 .cert .cert-t{font-family:var(--fd);font-weight:800;font-size:11.5px;color:var(--navy)}
 .cert i{width:1px;height:12px;background:var(--line);display:block}
-/* v15: financial model switch */
-.fin-tg{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 6px 4px 12px;font-size:12px;font-weight:600;color:var(--navy);cursor:pointer;white-space:nowrap;flex:none}
-.fin-tg:hover{border-color:#B8C6E6}
-.fin-tg .sw{width:30px;height:17px;border-radius:99px;background:var(--deep);position:relative;transition:background .15s;flex:none}
-.fin-tg .sw::after{content:"";position:absolute;top:2px;left:15px;width:13px;height:13px;border-radius:50%;background:#fff;transition:left .15s}
-.fin-tg[aria-checked="false"] .sw{background:#C5CEDF}
-.fin-tg[aria-checked="false"] .sw::after{left:2px}
-.fin-tg .st{font-size:11px;font-weight:700;color:var(--mu);min-width:20px}
-.slide.fin-hide{display:none!important}
-.reflow .fin-tg .lb{display:none}
 
 /* ── reflow (narrow screens) ── */
 .reflow .viewport{display:block;overflow:auto;padding-block:10px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
@@ -941,7 +931,6 @@ button.zi:hover,.zi.on{background:var(--blueS)}
   <div class="bar">
     <div class="brand"><img src="logo.png" alt=""><span>SKAI Space · Shared source of truth</span></div>
     <nav class="tabs" id="tabs" aria-label="Sections"></nav>
-    <button type="button" class="fin-tg" id="finTg" role="switch" aria-checked="true" aria-label="Show all slides"><span class="st">On</span><span class="sw" aria-hidden="true"></span></button>
   </div>
   <div class="viewport" id="vp">
     <div class="stage" id="stage">
@@ -1911,19 +1900,7 @@ slides.forEach(function(sl,i){if(!sl.classList.contains('divider'))return;var h=
 $('agenda').innerHTML=secs.filter(function(x){return x.n!=='Cover'}).map(function(x,k){return '<button type="button" data-i="'+x.a+'"><span class="n">0'+(k+1)+'</span><span class="t">'+esc(x.n)+'</span><span class="r">'+(x.a===x.b?'Slide '+x.a:'Slides '+x.a+'–'+x.b)+'</span></button>'}).join('');
 $('tabs').innerHTML=secs.filter(function(s){return s.n!=='Cover'}).map(function(s){return '<button class="tab" type="button" data-i="'+s.a+'">'+esc(s.n)+'</button>'}).join('');
 }
-/* financial model switch: remembered in this browser; a link ending ?finance=off (or ?finance=on) sets it */
-var FIN='Financial model';
-function finState(){var q=/[?&]finance=(on|off)\b/i.exec(location.search);if(q)return q[1].toLowerCase()!=='off';
-  try{var v=localStorage.getItem('skai-finance');if(v)return v!=='off'}catch(e){}return true}
-function setFin(on,first){var el=slides[cur];
-  ALL.forEach(function(s){if(s.dataset.sec===FIN){s.classList.toggle('fin-hide',!on);if(!on)s.classList.remove('on')}});
-  buildNav();var t=$('finTg');t.setAttribute('aria-checked',String(on));t.querySelector('.st').textContent=on?'On':'Off';
-  try{localStorage.setItem('skai-finance',on?'on':'off')}catch(e){}
-  if(first)return;
-  var i=slides.indexOf(el);if(i<0){var k=ALL.indexOf(el);while(k<ALL.length&&ALL[k].classList.contains('fin-hide'))k++;i=k<ALL.length?slides.indexOf(ALL[k]):slides.length-1}
-  go(i)}
-$('finTg').onclick=function(){setFin(this.getAttribute('aria-checked')!=='true')};
-setFin(finState(),true);
+buildNav();
 function go(i,push){cur=Math.max(0,Math.min(slides.length-1,i));
   slides.forEach(function(s,j){s.classList.toggle('on',j===cur)});setTimeout(function(){document.dispatchEvent(new CustomEvent('slide:on'))},30);
   var s=slides[cur];$('count').textContent=cur?cur+' / '+(slides.length-1):'Cover';
